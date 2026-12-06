@@ -2,179 +2,581 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Изготовление бетонных лестниц и крылец | Беларусь</title>
+    <title>Изготовление бетонных лестниц и крылец по всей Беларуси</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --accent: #e67e22;
+            --accent-hover: #cf6d17;
+            --dark: #1f2429;
+            --dark-soft: #2b3137;
+            --text: #2c3034;
+            --muted: #636b73;
+            --bg: #f4f5f7;
+            --card: #ffffff;
+            --border: #e5e8ec;
+            --shadow: 0 10px 28px rgba(20, 25, 30, 0.08);
+            --shadow-hover: 0 16px 36px rgba(20, 25, 30, 0.14);
+            --radius: 12px;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background: #f5f5f5;
-            color: #333;
-            line-height: 1.6;
+        html {
+            scroll-behavior: smooth;
         }
 
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        /* Верхняя панель навигации */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(31, 36, 41, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: #dce1e6;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--accent);
+        }
+
+        .topbar-phone {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: rgba(230, 126, 34, 0.16);
+            border: 1px solid rgba(230, 126, 34, 0.45);
+            transition: background 0.2s;
+        }
+
+        .topbar-phone:hover {
+            background: var(--accent);
+        }
+
+        /* Главный экран */
         header {
-            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)),
-                        url('images/your-header-photo.jpg');
-            background-size: cover;
-            background-position: center;
-            padding: 100px 20px;
+            background:
+                linear-gradient(120deg, rgba(20, 24, 29, 0.86), rgba(20, 24, 29, 0.68)),
+                url('images/photo1.jpg') center/cover no-repeat,
+                linear-gradient(135deg, #23282e, #3a4149);
+            color: #ffffff;
+            padding: 105px 20px 95px;
             text-align: center;
         }
 
+        .hero-inner {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(230, 126, 34, 0.2);
+            border: 1px solid rgba(230, 126, 34, 0.6);
+            color: #ffb36b;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            letter-spacing: 0.4px;
+        }
+
         header h1 {
-            font-size: 38px;
-            margin-bottom: 20px;
+            font-size: 40px;
+            line-height: 1.22;
+            font-weight: 800;
+            margin-bottom: 18px;
         }
 
         header p {
-            font-size: 20px;
-            margin-bottom: 25px;
+            font-size: 19px;
+            color: #e6eaee;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
         .btn {
             display: inline-block;
-            padding: 14px 30px;
-            background: #e67e22;
-            color: white;
+            padding: 14px 28px;
+            background: var(--accent);
+            color: #ffffff;
             text-decoration: none;
-            border-radius: 5px;
-            font-weight: 600;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 20px rgba(230, 126, 34, 0.3);
         }
 
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        /* Секции */
         section {
-            padding: 70px 20px;
+            padding: 72px 20px;
             max-width: 1200px;
-            margin: auto;
+            margin: 0 auto;
         }
 
         h2 {
             text-align: center;
             font-size: 30px;
-            margin-bottom: 40px;
-            color: #444;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--dark);
         }
 
         h2::after {
             content: "";
-            width: 60px;
-            height: 3px;
-            background: #e67e22;
+            width: 64px;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--accent);
             display: block;
-            margin: 15px auto 0;
+            margin: 14px auto 0;
         }
 
-        .about {
+        .section-subtitle {
             text-align: center;
-            max-width: 900px;
-            margin: auto;
+            color: var(--muted);
+            max-width: 760px;
+            margin: 0 auto 24px;
+            font-size: 15px;
         }
 
+        /* О компании */
+        .about {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 32px;
+            max-width: 940px;
+            margin: 28px auto 0;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .about p + p {
+            margin-top: 16px;
+        }
+
+        /* Виды работ */
         .services {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
+            gap: 26px;
         }
 
         .card {
-            background: white;
-            border-radius: 10px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: 0.3s;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s, box-shadow 0.25s;
         }
 
         .card:hover {
             transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
         }
 
         .card img {
             width: 100%;
             height: 220px;
             object-fit: cover;
+            display: block;
+            background: #e9ecef;
         }
 
         .card-content {
             padding: 20px;
         }
 
+        .card-content h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .card-content p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Галерея «Вот такие наши работы» (12 фото без подписей) */
+        .work-types {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 auto 36px;
+            max-width: 860px;
+        }
+
+        .work-tag {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--dark);
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            box-shadow: 0 3px 10px rgba(20, 25, 30, 0.05);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .work-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+            aspect-ratio: 4 / 3;
+        }
+
+        .work-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .work-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #e6e9ed;
+            transition: transform 0.35s ease;
+        }
+
+        .work-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Преимущества */
         .advantages {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
+            gap: 24px;
             text-align: center;
+            margin-top: 32px;
         }
 
         .adv-box {
-            background: white;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 28px 22px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
         }
 
+        .adv-box h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .adv-box p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Этапы работы */
         .steps {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 32px;
         }
 
         .step {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 26px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
             text-align: center;
-            position: relative;
         }
 
         .step-number {
-            width: 45px;
-            height: 45px;
-            background: #e67e22;
-            color: white;
+            width: 44px;
+            height: 44px;
+            background: var(--accent);
+            color: #ffffff;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-weight: bold;
-            margin: 0 auto 15px;
-            font-size: 18px;
+            font-weight: 700;
+            margin: 0 auto 14px;
+            font-size: 17px;
+        }
+
+        .step h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 13.5px;
+        }
+
+        /* Контакты и подвал */
+        .contact-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 72px;
         }
 
         .contact {
-            background: #333;
-            color: white;
+            background: linear-gradient(135deg, var(--dark), var(--dark-soft));
+            color: #ffffff;
             text-align: center;
-            padding: 70px 20px;
+            padding: 64px 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact h2 {
+            color: #ffffff;
+        }
+
+        .contact-phone {
+            display: inline-block;
+            font-size: 26px;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+            margin: 14px 0 6px;
+        }
+
+        .contact-phone:hover {
+            color: #ffb36b;
+        }
+
+        .contact p {
+            color: #cfd6dd;
+            font-size: 15px;
         }
 
         .contact a.btn {
-            background: #e67e22;
-            margin-top: 15px;
+            margin-top: 22px;
         }
 
         footer {
             text-align: center;
-            padding: 20px;
-            background: #222;
-            color: #aaa;
+            padding: 22px 16px;
+            background: #171a1e;
+            color: #9aa2ac;
+            font-size: 13px;
+        }
+
+        /* Лайтбокс для просмотра фото */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(12, 15, 18, 0.92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-box {
+            position: relative;
+            max-width: 960px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .lightbox-box img {
+            max-width: 100%;
+            max-height: 82vh;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            background: #1d2227;
+        }
+
+        .lightbox-counter {
+            color: #cfd6dd;
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .lb-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .lb-btn:hover {
+            background: var(--accent);
+        }
+
+        .lb-prev {
+            left: 18px;
+        }
+
+        .lb-next {
+            right: 18px;
+        }
+
+        .lb-close {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            transform: none;
+            font-size: 24px;
+        }
+
+        @media (max-width: 1024px) {
+            .gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
 
         @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            header {
+                padding: 76px 18px 70px;
+            }
+
             header h1 {
-                font-size: 26px;
+                font-size: 27px;
             }
 
             header p {
                 font-size: 16px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .contact-phone {
+                font-size: 21px;
+            }
+
+            .lb-prev {
+                left: 10px;
+            }
+
+            .lb-next {
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -182,79 +584,166 @@
 
 <body>
 
+<div class="topbar">
+    <div class="topbar-inner">
+        <a href="#" class="brand">БЕТОН<span>ЛЕСТНИЦЫ</span>.BY</a>
+        <nav class="nav">
+            <a href="#about">О компании</a>
+            <a href="#services">Виды работ</a>
+            <a href="#works">Вот такие наши работы</a>
+            <a href="#advantages">Преимущества</a>
+            <a href="#steps">Этапы</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+        <a href="tel:+375336069053" class="topbar-phone">+375 (33) 6069053</a>
+    </div>
+</div>
+
 <header>
-    <h1>Изготовление бетонных лестниц и крылец</h1>
-    <p>Монолитные лестницы любой сложности по всей Беларуси</p>
-    <a href="#contact" class="btn">Получить консультацию</a>
+    <div class="hero-inner">
+        <div class="hero-badge">Монолитные конструкции по всей Беларуси</div>
+        <h1>Изготовление бетонных лестниц и крылец</h1>
+        <p>Надёжные монолитные лестницы и входные группы любой сложности с замером, расчётом и заливкой под ключ</p>
+        <div class="hero-actions">
+            <a href="#works" class="btn">Вот такие наши работы</a>
+            <a href="#contact" class="btn btn-outline">Получить консультацию</a>
+        </div>
+    </div>
 </header>
 
-<section>
+<section id="about">
     <h2>О компании</h2>
     <div class="about">
         <p>
-            Мы профессионально занимаемся изготовлением бетонных лестниц и крылец
+            Мы профессионально занимаемся изготовлением бетонных лестниц, крылец и террас
             для частных домов, коттеджей и коммерческих объектов.
-            Работаем по всей территории Беларуси.
-            Выполняем проекты любой сложности с соблюдением строительных норм.
+            Работаем по всей территории Беларуси и выполняем проекты любой сложности
+            с соблюдением строительных норм и геометрии ступеней.
         </p>
-        <br>
         <p>
-            Предоставляем полный цикл работ: замер, проектирование,
-            изготовление опалубки, армирование и заливка бетона.
+            Предоставляем полный цикл работ: точный замер и расчёт высоты/проступи,
+            проектирование, изготовление опалубки, армирование и заливка бетона.
         </p>
     </div>
 </section>
 
-<section>
+<section id="services">
     <h2>Виды работ</h2>
+    <p class="section-subtitle">Изготавливаем прямые, винтовые, лестницы с повторяющимися ступенями, а также крыльца и террасы.</p>
     <div class="services">
 
         <div class="card">
             <img src="images/photo1.jpg" alt="Прямые лестницы">
             <div class="card-content">
                 <h3>Прямые лестницы</h3>
-                <p>Классические монолитные конструкции для частных домов.</p>
+                <p>Классические монолитные конструкции для частных домов и коттеджей с удобным шагом.</p>
             </div>
         </div>
 
         <div class="card">
-            <img src="images/photo2.jpg" alt="П-образные лестницы">
+            <img src="images/photo2.jpg" alt="Винтовые и лестницы с повторяющимися ступенями">
             <div class="card-content">
-                <h3>Винтовые лестницы</h3>
-                <p>Это компактное и стильное решение для доступа на верхние этажи, идеально подходит для помещений с ограниченой площадью.</p>
+                <h3>Винтовые и с повторяющимися ступенями</h3>
+                <p>Компактные винтовые и поворотные лестницы с плавным подъёмом для помещений любой планировки.</p>
             </div>
         </div>
 
         <div class="card">
-            <img src="images/photo3.jpg" alt="Крыльцо из бетона">
+            <img src="images/photo3.jpg" alt="Крыльца и террасы из бетона">
             <div class="card-content">
-                <h3>Крыльцо из бетона</h3>
-                <p>Прочные входные группы любой формы и размера.</p>
+                <h3>Крыльца и террасы из бетона</h3>
+                <p>Прочные входные группы, ступени, площадки и бетонные террасы любой формы и размера.</p>
             </div>
         </div>
 
     </div>
 </section>
 
-<section>
+<section id="works">
+    <h2>Вот такие наши работы</h2>
+    <p class="section-subtitle">
+        Выполняем бетонные лестницы и входные группы разных типов: прямые, винтовые, с повторяющимися ступенями, а также крыльца и террасы.
+    </p>
+
+    <div class="work-types">
+        <span class="work-tag">Прямые лестницы</span>
+        <span class="work-tag">Винтовые лестницы</span>
+        <span class="work-tag">С повторяющимися ступенями</span>
+        <span class="work-tag">Крыльца</span>
+        <span class="work-tag">Террасы</span>
+    </div>
+
+    <div class="gallery">
+        <!-- Замените пути images/work-1.jpg ... images/work-12.jpg на имена ваших 12 файлов в папке images/ -->
+        <div class="work-item" data-src="images/work-1.jpg">
+            <img src="images/work-1.jpg" alt="Фото выполненной работы 1">
+        </div>
+
+        <div class="work-item" data-src="images/work-2.jpg">
+            <img src="images/work-2.jpg" alt="Фото выполненной работы 2">
+        </div>
+
+        <div class="work-item" data-src="images/work-3.jpg">
+            <img src="images/work-3.jpg" alt="Фото выполненной работы 3">
+        </div>
+
+        <div class="work-item" data-src="images/work-4.jpg">
+            <img src="images/work-4.jpg" alt="Фото выполненной работы 4">
+        </div>
+
+        <div class="work-item" data-src="images/work-5.jpg">
+            <img src="images/work-5.jpg" alt="Фото выполненной работы 5">
+        </div>
+
+        <div class="work-item" data-src="images/work-6.jpg">
+            <img src="images/work-6.jpg" alt="Фото выполненной работы 6">
+        </div>
+
+        <div class="work-item" data-src="images/work-7.jpg">
+            <img src="images/work-7.jpg" alt="Фото выполненной работы 7">
+        </div>
+
+        <div class="work-item" data-src="images/work-8.jpg">
+            <img src="images/work-8.jpg" alt="Фото выполненной работы 8">
+        </div>
+
+        <div class="work-item" data-src="images/work-9.jpg">
+            <img src="images/work-9.jpg" alt="Фото выполненной работы 9">
+        </div>
+
+        <div class="work-item" data-src="images/work-10.jpg">
+            <img src="images/work-10.jpg" alt="Фото выполненной работы 10">
+        </div>
+
+        <div class="work-item" data-src="images/work-11.jpg">
+            <img src="images/work-11.jpg" alt="Фото выполненной работы 11">
+        </div>
+
+        <div class="work-item" data-src="images/work-12.jpg">
+            <img src="images/work-12.jpg" alt="Фото выполненной работы 12">
+        </div>
+    </div>
+</section>
+
+<section id="advantages">
     <h2>Почему выбирают нас</h2>
     <div class="advantages">
         <div class="adv-box">
             <h3>Опыт работы</h3>
-            <p>Многолетний опыт в строительстве монолитных конструкций.</p>
+            <p>Многолетний практический опыт в строительстве монолитных лестниц, крылец и террас.</p>
         </div>
         <div class="adv-box">
             <h3>Качество материалов</h3>
-            <p>Используем проверенные бетонные смеси и арматуру.</p>
+            <p>Используем проверенные бетонные смеси, качественную арматуру и надёжную опалубку.</p>
         </div>
         <div class="adv-box">
             <h3>Работа по всей Беларуси</h3>
-            <p>Выезжаем на объекты в любой регион страны.</p>
+            <p>Выезжаем на объекты в любой регион страны и соблюдаем оговорённые сроки.</p>
         </div>
     </div>
 </section>
 
-<section>
+<section id="steps">
     <h2>Как мы работаем</h2>
     <div class="steps">
 
@@ -266,20 +755,20 @@
 
         <div class="step">
             <div class="step-number">2</div>
-            <h3>Расчет стоимости и материалов</h3>
-            <p>Производим расчет объема работ, количество материалов и согласуем стоимость.</p>
+            <h3>Расчёт стоимости и материалов</h3>
+            <p>Производим расчёт объёма работ, количество материалов и согласуем стоимость.</p>
         </div>
 
         <div class="step">
             <div class="step-number">3</div>
             <h3>Изготовление каркаса</h3>
-            <p>Устанавливаем опалубку и армирование конструкции.</p>
+            <p>Устанавливаем опалубку и выполняем армирование конструкции.</p>
         </div>
 
         <div class="step">
             <div class="step-number">4</div>
             <h3>Заливка бетона</h3>
-            <p>Профессиональная заливка бетона с соблюдением технологии.</p>
+            <p>Профессиональная заливка бетона с соблюдением строительной технологии.</p>
         </div>
 
         <div class="step">
@@ -291,16 +780,80 @@
     </div>
 </section>
 
-<section id="contact" class="contact">
-    <h2>Контакты</h2>
-    <p>Телефон: +375 (33) 6069053</p>
-
-    <a href="tel:+375336069053" class="btn">Позвонить</a>
-</section>
+<div class="contact-wrap">
+    <section id="contact" class="contact">
+        <h2>Контакты</h2>
+        <p>Позвоните нам для консультации, замера и расчёта стоимости лестницы, крыльца или террасы:</p>
+        <a href="tel:+375336069053" class="contact-phone">+375 (33) 6069053</a>
+        <div>
+            <a href="tel:+375336069053" class="btn">Позвонить</a>
+        </div>
+    </section>
+</div>
 
 <footer>
-    © 2026 Изготовление бетонных лестниц и крылец | Беларусь
+    © 2026 Изготовление бетонных лестниц, крылец и террас | Беларусь
 </footer>
+
+<!-- Модальное окно просмотра фотографий -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">&times;</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущее фото">&#8249;</button>
+    <div class="lightbox-box">
+        <img id="lbImg" src="" alt="">
+        <div class="lightbox-counter" id="lbCounter"></div>
+    </div>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Следующее фото">&#8250;</button>
+</div>
+
+<script>
+    (function () {
+        const items = Array.from(document.querySelectorAll('.work-item'));
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lbImg');
+        const lbCounter = document.getElementById('lbCounter');
+        const lbClose = document.getElementById('lbClose');
+        const lbPrev = document.getElementById('lbPrev');
+        const lbNext = document.getElementById('lbNext');
+        let currentIndex = 0;
+
+        function openAt(index) {
+            if (!items.length) return;
+            currentIndex = (index + items.length) % items.length;
+            const item = items[currentIndex];
+            const src = item.getAttribute('data-src');
+            lbImg.src = src;
+            lbCounter.textContent = (currentIndex + 1) + ' / ' + items.length;
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeLb() {
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            lbImg.src = '';
+        }
+
+        items.forEach((item, idx) => {
+            item.addEventListener('click', () => openAt(idx));
+        });
+
+        lbClose.addEventListener('click', closeLb);
+        lbPrev.addEventListener('click', () => openAt(currentIndex - 1));
+        lbNext.addEventListener('click', () => openAt(currentIndex + 1));
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLb();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLb();
+            if (e.key === 'ArrowLeft') openAt(currentIndex - 1);
+            if (e.key === 'ArrowRight') openAt(currentIndex + 1);
+        });
+    })();
+</script>
 
 </body>
 </html>
